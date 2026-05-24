@@ -1,0 +1,45 @@
+@section Styles
+{
+    <link rel="stylesheet" vite-href="~/css/Survey/Index.css"/>
+}
+
+<div class="navbar bg-base-100 fixed top-0 left-0 w-full h-16 z-50 shadow-sm flex justify-center items-center">
+    <h1 id="Welcome">Welcome To Surveys</h1>
+
+</div>
+<p id="Introduction" class="text-center">
+    Here you will find the question about the survey please answer them honestly
+</p>
+<button id="back-btn" class="btn btn-secondary">Back</button>
+
+<div class="text-center mt-6" id="Survey"></div>
+<div class="text-center mt-6" id="submitBTN">
+    
+</div>
+
+<dialog id="popUp" class="modal">
+    <div class="modal-box">
+        <button id="closePopUp" class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+        <h3 class="text-2xl font-bold mb-2">
+            Opt In
+        </h3>
+
+        <div>
+            <p class="text-base leading-relaxed"> Leave your email address if you'd like us to contact you for any
+                additional clarification regarding your survey responses.
+                This is completely optional.</p>
+        </div>
+        <div class="space-y-2">
+            <label for="emailInput" class="font-medium text-sm">Email Address</label>
+            <input id="emailInput" type="email" placeholder="name.lastname@gmail.com" class="input input-bordered w-full"/>
+            <p class="text-sm text-gray-500">We will only use this to contact you if needed.</p>
+        </div>
+
+        <div class="modal-action">
+            <button id="close" class="btn btn-error">No Thank you</button>
+            <button id="accept" class="btn btn-primary" disabled>Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<script vite-src="~/ts/Survey/Index.ts" type="module" defer></script>

@@ -1,0 +1,146 @@
+﻿@reference "../../main.css";
+@plugin "daisyui";
+
+#ideaIndex {
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+#ideaIndex h1 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+#ideaIndex > p {
+    margin-bottom: 1.5rem;
+}
+
+#ideaIndex h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+#ideaControls {
+    @apply flex flex-wrap items-center gap-3 mb-4;
+}
+
+/* ── Sort toggle ──────────────────────────────────────────────────────────── */
+
+#sortToggle {
+    @apply flex;
+}
+
+#sortToggle .sort-btn {
+    @apply btn-outline;
+}
+
+#sortToggle .sort-btn.active {
+    @apply btn-primary;
+}
+
+/* ── Sort hint label ─────────────────────────────────────────────────────── */
+
+.sort-hint {
+    @apply text-sm text-base-content/50 italic mb-2 col-span-full;
+}
+
+.sort-loading,
+.sort-empty,
+.sort-error {
+    @apply text-base-content/60 text-sm mt-4;
+}
+
+.sort-error {
+    @apply text-error;
+}
+
+/* ── Legacy table (kept for backwards compat) ────────────────────────────── */
+
+#ideaTable {
+    @apply table w-full;
+}
+
+#ideaTable th,
+#ideaTable td {
+    @apply px-4 py-2 text-left border border-base-300;
+}
+
+#ideaTableBody tr {
+    @apply cursor-pointer hover:bg-base-200 transition-colors;
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+
+#ideaCardContainer {
+    @apply grid gap-6 mt-6;
+}
+
+.idea-card {
+    @apply bg-base-200 border border-base-300 rounded-xl p-6 shadow
+    transition-all duration-300 cursor-pointer;
+}
+
+.idea-card:hover {
+    @apply border-primary bg-base-300;
+    transform: translateY(-2px);
+}
+
+.idea-card-title {
+    @apply text-xl font-bold mb-3 text-base-content;
+}
+
+.idea-card-body {
+    @apply text-base-content/80 mb-5 line-clamp-3;
+}
+
+.idea-card-footer {
+    @apply flex items-center justify-between mt-auto;
+}
+
+.idea-date {
+    @apply text-sm text-base-content/60;
+}
+
+.idea-card-thumb {
+    @apply w-full h-40 object-cover rounded-lg mb-3;
+}
+
+.idea-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(1rem);
+    background-color: oklch(var(--color-success));
+    color: oklch(var(--color-success));
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 9999;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.idea-toast--visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.idea-card--new {
+    @apply border-success/40 bg-success/5;
+}
+
+.idea-card--new.idea-card--just-posted {
+    animation: ideaCardPop 0.4s ease;
+}
+
+@keyframes ideaCardPop {
+    0%   { transform: scale(0.97); opacity: 0.6; }
+    60%  { transform: scale(1.01); }
+    100% { transform: scale(1);    opacity: 1;   }
+}

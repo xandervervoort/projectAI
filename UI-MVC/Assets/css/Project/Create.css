@@ -1,0 +1,76 @@
+﻿@reference "../../main.css";
+
+#create-project-title {
+    @apply text-3xl font-bold text-base-content mb-8 tracking-tight;
+}
+
+.slider-container {
+    @apply relative w-full h-2 rounded-lg my-4;
+    background: var(--color-base-200);
+}
+
+#rangeFill {
+    @apply absolute h-2 rounded-lg;
+    background: var(--color-primary);
+}
+
+.slider-container input[type=range] {
+    @apply absolute w-full h-2 appearance-none bg-transparent pointer-events-none;
+    top: 0;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    @apply appearance-none w-5 h-5 bg-white border-2 rounded-full shadow cursor-pointer pointer-events-auto;
+    border-color: var(--color-primary);
+}
+
+input[type=range]::-moz-range-thumb {
+    @apply w-5 h-5 bg-white border-2 rounded-full shadow cursor-pointer pointer-events-auto;
+    border-color: var(--color-primary);
+}
+
+.upload-box {
+    @apply border rounded-lg p-4 cursor-pointer transition;
+    border-color: var(--color-base-300);
+    background: var(--color-base-100);
+}
+
+.upload-box:hover {
+    border-color: var(--color-primary);
+}
+
+.upload-content {
+    @apply text-center;
+}
+
+.upload-title {
+    @apply font-medium;
+    color: var(--color-base-content);
+}
+
+.upload-sub {
+    @apply text-sm;
+    opacity: 0.6;
+}
+
+#logoPreview {
+    @apply mt-4 mb-8 w-24 h-24 object-cover rounded-lg border;
+    border-color: var(--color-base-300);
+}
+
+.image-preview {
+    @apply grid grid-cols-3 gap-3 mt-3;
+}
+
+.image-preview img {
+    @apply w-full h-24 object-cover rounded-lg border;
+    border-color: var(--color-base-300);
+}
+
+.upload-box.dragging {
+    border-color: var(--color-primary);
+    opacity: 0.8;
+}
+#topicsText {
+    @apply text-sm text-base-content/60 mb-4 leading-relaxed;
+}

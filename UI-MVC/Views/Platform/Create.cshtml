@@ -1,0 +1,25 @@
+@section Styles
+{
+    <link rel="stylesheet" vite-href="~/css/Platform/Create.css"/>
+}
+
+<div class="platform-page">
+    <div class="platform-card card">
+
+        <h2 class="platform-title">New platform</h2>
+
+        <div class="platform-form">
+            <input id="PlatformName" placeholder="Company name" class="input input-bordered border-2 w-full"/>
+            <input id="PlatformSubdomain" placeholder="Subdomain (e.g. tree-company)" class="input input-bordered border-2 w-full"/>
+        </div>
+
+        <div class="platform-actions">
+            <button id="CreateButton" class="btn btn-primary">
+                Create
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script vite-src="~/ts/Platform/Create.ts" defer></script>

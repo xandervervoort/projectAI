@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+    themes: light --default, dark --prefersdark, cupcake, lemonade, forest, retro, aqua, bumblebee, cyberpunk, coffee, dim;
+}
+@source "../Views/**/*.cshtml";
+@source "../Areas/**/*.cshtml";
+@source "./js/**/*.{ts,js}";
+@source "./css/**/*.css";
+
+/* Custom base styles */
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+/* Survey styles */
+.survey-question {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+}
+
+.survey-question div {
+    margin-top: 5px;
+}
+
+.locked {
+    opacity: 0.4;
+}
+
+.button {
+    @apply px-6 py-2 rounded-lg font-medium
+    bg-blue-600 text-white
+    hover:bg-blue-700
+    active:scale-95
+    transition
+    duration-200
+    shadow-md;
+}

@@ -1,0 +1,56 @@
+@reference "../../main.css";
+@plugin "daisyui";
+
+#ProjectFill {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-8 mt-8;
+}
+
+.project-card {
+    @apply rounded-2xl p-6 border border-base-300 bg-base-100 transition duration-200;
+}
+
+.project-card:hover {
+    @apply shadow-lg -translate-y-0.5;
+}
+
+.card-top h2 {
+    @apply text-lg font-semibold;
+}
+
+.card-meta {
+    @apply flex gap-4 my-2 mb-4 text-sm text-base-content/70;
+}
+
+.card-dates {
+    @apply flex justify-between items-center text-sm my-4;
+}
+
+.state-dropdown {
+    @apply select select-sm rounded-md border-none px-2 py-1;
+}
+
+.card-actions {
+    @apply flex justify-between items-center my-4;
+}
+
+.open-btn {
+    @apply btn btn-soft btn-primary btn-sm transition-all duration-300;
+}
+
+.open-btn:hover {
+    @apply scale-105 shadow-md;
+}
+
+.icons span {
+    @apply ml-2 cursor-pointer;
+}
+
+.card-link {
+    @apply badge badge-outline text-xs p-2 rounded-md;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

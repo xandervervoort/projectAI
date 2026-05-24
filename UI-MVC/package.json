@@ -1,0 +1,25 @@
+{
+    "name": "ipvite",
+    "private": true,
+    "version": "0.1.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc && vite build",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "daisyui": "^5.5.19",
+        "fast-glob": "^3.3.3",
+        "jquery": "^3.7.1",
+        "jquery-validation": "^1.21.0",
+        "jquery-validation-unobtrusive": "^4.0.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.1.11",
+        "@types/node": "^25.0.7",
+        "tailwindcss": "^4.1.11",
+        "typescript": "^5.9.3",
+        "vite": "^7.3.1"
+    }
+}

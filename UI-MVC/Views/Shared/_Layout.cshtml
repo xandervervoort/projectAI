@@ -1,0 +1,161 @@
+@using IP.BL.Domain.Tenant
+@inject TenantContext TenantContext
+@inject Vite.AspNetCore.IViteManifest Manifest
+<!DOCTYPE html>
+@{ var currentTheme = ViewData["ProjectTheme"]?.ToString() ?? "light";}
+<html lang="en" data-theme="@currentTheme">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@TenantContext?.Tenant?.CompanyName</title>
+    
+    <style> body {visibility: hidden;} </style>
+
+
+    @if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") != "Development")
+    {
+        var cssFromTs = Manifest["main.ts"]?.Css?.SingleOrDefault();
+        var jsFile = Manifest["main.ts"]?.File;
+
+        if (cssFromTs != null)
+        {
+            <link rel="stylesheet" href="/@cssFromTs" />
+            <link rel="stylesheet" href="/@cssFromTs" />
+        }
+        if (jsFile != null)
+        {
+            <script type="module" src="/@jsFile"></script>
+        }
+    }
+    else
+    {
+        <script type="module" src="http://localhost:5173/@@vite/client"></script>
+        <script type="module" src="http://localhost:5173/main.ts"></script>
+    }
+    <link rel="stylesheet" vite-href="~/css/main.css" />
+    @RenderSection("Styles", required: false)
+</head>
+<body class="bg-base-100 text-base-content">
+<header>
+    <nav class="border-b border-base-300 shadow-sm mb-6 bg-base-100">
+        <div class="max-w-7xl mx-auto px-4 flex items-start sm:items-center flex-wrap justify-between min-h-14 py-2">
+            @if (!(ViewData[Constans.JongereViewbag] as bool? ?? false))
+            {
+                <a class="text-lg font-semibold text-base-content whitespace-normal break-all"
+                   asp-area="" asp-controller="Home" asp-action="Index">
+                    Development Environment :3
+                </a>
+            }
+
+            <button class="sm:hidden p-2 rounded text-base-content hover:text-base-content focus:outline-none"
+                    type="button"
+                    onclick="document.getElementById('nav-menu').classList.toggle('hidden')"
+                    aria-label="Toggle navigation">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+            <div id="nav-menu"
+                 class="hidden w-full flex-col gap-4 mt-3
+            sm:flex sm:flex-row sm:items-center sm:justify-start
+            sm:w-auto sm:mt-0 flex-1 sm:ml-6">
+
+                <ul class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1 sm:gap-2 w-full">
+                    @if (!(ViewData[Constans.JongereViewbag] as bool? ?? false))
+                    {
+                        <li>
+                            <a class="block px-3 py-2 text-sm text-base-content hover:text-primary rounded hover:bg-base-200 transition"
+                               asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                    }
+                    @if ((ViewData[Constans.JongereViewbag] as bool? ?? false) && (ViewBag.Project != null))
+                    {
+                        <li>
+                            <a class="block px-3 py-2 text-sm text-base-content hover:text-primary rounded hover:bg-base-200 transition"
+                               asp-area="" asp-controller="Project" asp-action="Index" asp-route-projectName="@ViewBag.Project">Home</a>
+                        </li>
+                    }
+                    @if (!(ViewData[Constans.JongereViewbag] as bool? ?? false) && (ViewBag.Project != null))
+                    {
+                        <li>
+                            <a class="block px-3 py-2 text-sm text-base-content hover:text-primary rounded hover:bg-base-200 transition"
+                               asp-area="" asp-controller="Platform" asp-action="Index" asp-route-projectName="@ViewBag.Project">Projects</a>
+                        </li>
+                    }
+                    @if (ViewBag.Project != null && !(ViewData[Constans.JongereViewbag] as bool? ?? false))
+                    {
+                        <li>
+                            <a class="block px-3 py-2 text-sm text-base-content hover:text-primary rounded hover:bg-base-200 transition"
+                               asp-area="" asp-controller="Idea" asp-action="Index"
+                               asp-route-projectName="@ViewBag.Project">Idea</a>
+                        </li>
+                    }
+                    @{
+                        var surveyCompleted = Context.Request.Cookies["survey_completed"];
+                        var isJongere = ViewData[Constans.JongereViewbag] as bool? ?? false;
+                    }
+                    @if (surveyCompleted != "true" && ViewBag.Project != null && !isJongere)
+                    {
+                        <li>
+                            <a class="block px-3 py-2 text-sm text-base-content hover:text-primary rounded hover:bg-base-200 transition"
+                               asp-controller="Survey" asp-action="Index" asp-route-projectName="@ViewBag.Project">Survey</a>
+                        </li>
+                    }
+                    @if (ViewBag.Company != null)
+                    {
+                        <li>
+                            <a class="block px-3 py-2 text-sm"
+                               asp-controller="Platform" asp-action="Index"
+                               asp-route-companyName="@ViewBag.Company">Platform</a>
+                        </li>
+                    }
+                    @if (TenantContext?.Tenant?.IsAdmin == true)
+                    {
+                        <li>
+                            <a class="block px-3 py-2 text-sm text-base-content hover:text-primary rounded hover:bg-base-200 transition"
+                               asp-area="" asp-controller="Home" asp-action="GlobalPromptSettings">Prompt Settings</a>
+                        </li>
+                    }
+                    @if (TenantContext?.Tenant?.IsAdmin == false && @ViewBag.projectName != null)
+                    {
+                        <li>
+                            <a class="block px-3 py-2 text-sm text-base-content hover:text-primary rounded hover:bg-base-200 transition"
+                               asp-area="" asp-controller="Project" asp-action="Index"
+                               asp-route-projectName="@ViewBag.projectName">View as test subjects</a>
+                        </li>
+                    }
+                    @if (!(ViewData[Constans.JongereViewbag] as bool? ?? false))
+                    {
+                        <li>
+                            <a class="block px-3 py-2 text-sm text-base-content hover:text-primary rounded hover:bg-base-200 transition"
+                               asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    }
+                </ul>
+                @if (!(ViewData[Constans.JongereViewbag] as bool? ?? false))
+                {
+                    <partial name="_LoginPartial"/>
+                }
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="max-w-7xl mx-auto px-4">
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="absolute bottom-0 w-full border-t border-base-300 text-base-content/60 text-sm">
+    <div class="max-w-7xl mx-auto px-4 h-[60px] flex items-center">
+        &copy; 2026 - TreeCompany &amp; The Club -
+        <a class="ml-1 text-primary hover:underline"
+           asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </div>
+</footer>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

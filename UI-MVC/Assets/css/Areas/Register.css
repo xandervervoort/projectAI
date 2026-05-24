@@ -1,0 +1,53 @@
+@reference "../../main.css";
+@plugin "daisyui";
+
+/* ── Page wrapper ── */
+.register-page {
+    @apply min-h-screen flex items-center justify-center p-8;
+}
+
+.register-card {
+    @apply w-full max-w-4xl;
+}
+
+.register-title {
+    @apply text-3xl font-bold text-center mb-8;
+}
+
+/* ── Two-column grid ── */
+.register-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-8;
+}
+
+/* ── Fields ── */
+.field {
+    @apply mb-4;
+}
+
+.field-label {
+    @apply block text-sm font-medium mb-1;
+}
+
+.field-input {
+    @apply w-full;
+}
+
+.field-error {
+    @apply block text-xs mt-1;
+    color: var(--color-error);
+}
+
+/* ── External providers ── */
+.external-providers {
+    @apply flex flex-wrap gap-3;
+}
+
+.external-provider-btn {
+    @apply flex-1;
+}
+
+/* ── No external providers message ── */
+.external-empty-icon {
+    @apply shrink-0 w-5 h-5;
+    stroke: currentColor;
+}

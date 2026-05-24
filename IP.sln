@@ -1,0 +1,24 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "DAL\DAL.csproj", "{34672892-5C28-4C31-89DF-38A73994E92D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BL", "BL\BL.csproj", "{58D1D963-68D8-4132-8AF6-5E71C7ADF76D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{18267068-3720-4797-8C6A-9F0107645957}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UI-MVC", "UI-MVC\UI-MVC.csproj", "{669B1000-CC49-4996-8EF7-C8A377B6A669}"
+EndProject
+Global
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{58D1D963-68D8-4132-8AF6-5E71C7ADF76D}.|Any CPU.ActiveCfg = |Any CPU
+		{58D1D963-68D8-4132-8AF6-5E71C7ADF76D}.|Any CPU.Build.0 = |Any CPU
+		{34672892-5C28-4C31-89DF-38A73994E92D}.|Any CPU.ActiveCfg = |Any CPU
+		{34672892-5C28-4C31-89DF-38A73994E92D}.|Any CPU.Build.0 = |Any CPU
+		{18267068-3720-4797-8C6A-9F0107645957}.|Any CPU.ActiveCfg = |Any CPU
+		{18267068-3720-4797-8C6A-9F0107645957}.|Any CPU.Build.0 = |Any CPU
+		{669B1000-CC49-4996-8EF7-C8A377B6A669}.|Any CPU.ActiveCfg = |Any CPU
+		{669B1000-CC49-4996-8EF7-C8A377B6A669}.|Any CPU.Build.0 = |Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		|Any CPU = |Any CPU
+	EndGlobalSection
+EndGlobal

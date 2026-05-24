@@ -1,0 +1,91 @@
+@section Styles
+{
+    <link rel="stylesheet" vite-href="~/css/Project/Create.css"/>
+}
+
+<h2 id="create-project-title">Create here your own project</h2>
+
+<label class="block font-medium">Title</label>
+<input id="TitelInput"
+       class="w-full border border-gray-300 rounded p-2 mb-4"/>
+
+
+
+<label class="block font-medium mb-2">Logo</label>
+
+<div class="upload-box" id="logoBox">
+    <input id="LogoInput" type="file" accept="image/*" hidden />
+
+    <div class="upload-content">
+        <p class="upload-title">Click to upload logo</p>
+        <p class="upload-sub">PNG, JPG, SVG</p>
+    </div>
+</div>
+
+<img id="logoPreview" src="" class="preview-image hidden" alt="Preview from the logo"/>
+
+
+
+<label class="block font-medium">Introduction</label>
+<textarea id="introduction"
+          class="w-full border border-gray-300 rounded p-2 mb-4"></textarea>
+
+
+
+<label class="block font-medium mb-2">Images</label>
+<div class="upload-box" id="imagesBox">
+    <input id="ImagesInput" type="file" accept="image/*" multiple hidden />
+
+    <div class="upload-content">
+        <p class="upload-title">Click or drop images</p>
+        <p class="upload-sub">Hold Ctrl / Cmd for multiple selection</p>
+    </div>
+</div>
+
+<div id="imagePreview" class="image-preview"></div>
+
+
+<div class="mb-8">
+<label class="block font-medium mb-2">Age range</label>
+<div class="slider-container mb-6">
+    <div id="rangeFill"></div>
+    <input type="range" id="minAge" min="12" max="30" value="14">
+    <input type="range" id="maxAge" min="12" max="30" value="26">
+</div>
+
+
+
+<div class="text-sm text-base-content">
+    <span id="minValue"></span> - <span id="maxValue"></span>
+</div>
+</div>
+
+
+<label class="block font-medium">Topics</label>
+<p id="topicsText">Please list the topics you want users to be able to choose from when leaving feedback. <br/> (separated by commas)</p>
+<textarea id="topics"
+          class="w-full border border-gray-300 rounded p-2 mb-4"></textarea>
+
+<div class="mb-6">
+    <label class="block font-medium mb-2">Project Thema</label>
+    <select id="ThemeInput" class="w-full border border-gray-300 rounded p-2 mb-4 bg-base-100">
+        <option value="light">☀️ Light</option>
+        <option value="dark">🌙 Dark</option>
+        <option value="cupcake">🧁 Cupcake</option>
+        <option value="lemonade">🍋 Lemonade</option>
+        <option value="forest">🌲 Forest</option>
+        <option value="retro">📺 Retro</option>
+        <option value="aqua">🌊 Aqua</option>
+        <option value="bumblebee">🐝 Bumblebee</option>
+        <option value="cyberpunk">🤖 Cyberpunk</option>
+        <option value="coffee">🍮 Coffee</option>
+        <option value="dim">🔅 Dim</option>
+    </select>
+</div>
+
+<div id="create-idea-actions">
+    <button id="BackButton" class="btn btn-secondary">Back</button>
+    <button id="PostButton" class="btn btn-primary">Create Project</button>
+</div>
+
+<script vite-src="~/ts/Project/Create.ts" defer></script>

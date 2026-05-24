@@ -1,0 +1,43 @@
+@section Styles
+{
+    <link rel="stylesheet" vite-href="~/css/Project/Index.css"/>
+}
+
+@{
+    var surveyCompleted = Context.Request.Cookies["survey_completed"] == "true";
+    var isJongere = ViewData[Constans.JongereViewbag] as bool? ?? false;
+}
+
+@if (isJongere && surveyCompleted)
+{
+    @* Automatische redirect als de jongere de survey al heeft gedaan *@
+    <script>
+        window.location.replace('@Url.Action("Index", "Idea", new { projectName = ViewBag.Project })');
+    </script>
+}
+
+<div class="project-hero">
+
+    <div class="project-header">
+        <img id="ProjectLogo" src ="" class="project-logo" alt="" />
+        <h1 id="Welcome" class="project-title"></h1>
+    </div>
+
+    <p id="Introduction" class="project-intro"></p>
+
+    @if (isJongere)
+    {
+            @if (!surveyCompleted)
+            {
+                <div class="mt-6 flex justify-center">
+                    <a asp-controller="Survey" asp-action="Index" asp-route-projectName="@ViewBag.Project" class="btn btn-primary btn-lg shadow-md">
+                        📝 Start Survey
+                    </a>
+                </div>
+            }
+    }
+    
+</div>
+
+<div id="MediaContainer" class="gallery"></div>
+<script vite-src="~/ts/Project/Index.ts" defer></script>

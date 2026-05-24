@@ -1,0 +1,120 @@
+@section Styles
+{
+     <link rel="stylesheet" vite-href="~/css/Idea/Detail.css"/>
+}
+
+<div id="ideaPage"
+     data-company="@ViewBag.Company"
+     data-project="@ViewBag.Project">
+</div>
+
+<div class="max-w-3xl mx-auto mt-10">
+     <div class="flex items-center justify-between mb-6">
+          <button type="button" id="BackButton"
+                  class="btn btn-primary">Back
+          </button>
+          <h1 id="Title" class="text-2xl font-bold text-center flex-1"></h1>
+          <button type="button" id="SpeakButton"
+                  class="btn btn-outline w-[80px]"
+                  title="Read idea aloud">
+               🔊 Read
+          </button>
+     </div>
+
+     <div class="bg-base-100 shadow-md rounded-lg p-6 border border-base-300">
+          <p id="Description" class="text-base-content leading-relaxed"></p>
+     
+          <div id="IdeaGallery" class="gallery mt-4 hidden"></div>
+          
+          <div class="flex space-x-2 mt-4 ReactionBar" data-type="idea" id="Emoji_idea">
+               <button class="ReactionButton flex items-center space-x-1 px-2 py-1 bg-base-200 rounded hover:bg-base-300 text-sm" data-emoji="heart">
+                    <img src="/emoji/heart.png" class="w-5 h-5 transition-transform hover:scale-110" alt="Heart <3"/>
+                    <span class="count">0</span>
+               </button>
+               <button class="ReactionButton flex items-center space-x-1 px-2 py-1 bg-base-200 rounded hover:bg-base-300 text-sm" data-emoji="fire">
+                    ️ <img src="/emoji/fire.png" class="w-5 h-5 transition-transform hover:scale-110" alt="Fire"/>
+                    <span class="count">0</span>
+               </button>
+               <button class="ReactionButton flex items-center space-x-1 px-2 py-1 bg-base-200 rounded hover:bg-base-300 text-sm" data-emoji="grinning">
+                    <img src="/emoji/grinning.png" class="w-5 h-5 transition-transform hover:scale-110" alt="grinning"/>
+                    <span class="count">0</span>
+               </button>
+               <button class="ReactionButton flex items-center space-x-1 px-2 py-1 bg-base-200 rounded hover:bg-base-300 text-sm" data-emoji="thumbs_up">
+                    <img src="/emoji/thumbs_up.png" class="w-5 h-5 transition-transform hover:scale-110" alt="thumbs up"/>
+                    <span class="count">0</span>
+               </button>
+          </div>
+          
+     </div>
+
+     <div class="bg-base-100 shadow-md rounded-lg p-6 border border-base-300 mt-6">
+
+          <h2 class="text-xl font-semibold mb-4">Comments</h2>
+
+          <div id="CommentList" class="space-y-4 mb-6"></div>
+
+          <form id="CommentForm" class="space-y-3">
+
+               <textarea
+                    id="TitleInput"
+                    placeholder="Great idea (not compulsory)"
+                    class="w-full border border-base-300 bg-base-100 text-base-content rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary"
+                    rows="1"></textarea>
+
+               <textarea
+                    id="CommentInput"
+                    placeholder="Leave a comment..."
+                    class="w-full border border-base-300 bg-base-100 text-base-content rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary"
+                    rows="3"></textarea>
+
+               <div class="flex justify-end">
+                    <button type="submit"
+                            class="btn btn-primary">
+                         Leave a comment
+                    </button>
+               </div>
+
+          </form>
+
+     </div>
+
+</div>
+
+<dialog id="flaggedModal" class="modal">
+     <div class="modal-box">
+          <button id="closeFlaggedModal" class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+          <h3 class="font-bold text-lg flex items-center gap-2">
+               <span class="text-warning">⚠</span> Comment marked
+          </h3>
+          <div class="mt-2">
+               <span id="qualityScoreBadge" class="badge badge-warning">Quality score: -</span>
+          </div>
+
+          <div class="mt-4 flex flex-col gap-2">
+               <div id="flaggedTitleAlert" class="hidden rounded-lg border border-error/30 bg-error/10 p-3">
+                    <div class="flex items-center gap-2 mb-1">
+                         <span class="text-xs font-medium bg-error text-error-content rounded px-1.5 py-0.5">TITLE</span>
+                    </div>
+                    <div id="flaggedTitleReasons" class="flex flex-col gap-1 text-error"></div>
+               </div>
+            
+               <div id="flaggedBodyAlert" class="hidden rounded-lg border border-warning/30 bg-warning/10 p-3">
+                    <div class="flex items-center gap-2 mb-1">
+                         <span class="text-xs font-medium bg-warning text-warning-content rounded px-1.5 py-0.5">BODY</span>
+                    </div>
+                    <div id="qualityBanner" class="hidden alert alert-warning mb-3 flex flex-col items-start"></div>
+                    <div id="flaggedBodyReasons" class="flex flex-col gap-1 text-warning"></div>
+               </div>
+          </div>
+
+          <div class="modal-action">
+               <button id="btnSelfEdit"    class="btn btn-outline"    type="button">I want to improve myself</button>
+               <button id="btnPostFlagged" class="btn btn-primary"    type="button">Post it anyway</button>
+          </div>
+     </div>
+     <form method="dialog" class="modal-backdrop">
+          <button>close</button>
+     </form>
+</dialog>
+
+<script vite-src="~/ts/Idea/Details.ts" defer></script>

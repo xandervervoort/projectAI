@@ -1,0 +1,124 @@
+@section Styles
+{
+    <link rel="stylesheet" vite-href="~/css/Idea/Create.css"/>
+}
+
+<h2 id="create-idea-title">My own Idea:</h2>
+
+<div id="ideaPage"
+     data-company="@ViewBag.Company"
+     data-project="@ViewBag.Project">
+</div>
+
+<label class="block font-medium">Title</label>
+<input id="TitelInput"
+       class="w-full border border-gray-300 rounded p-2 mb-4"/>
+
+<label class="block font-medium">Description</label>
+<textarea id="DescriptionInput"
+          class="w-full border border-gray-300 rounded p-2 mb-4"></textarea>
+<p class="text-xs text-base-content/60 mb-6">At least 50 words</p>
+
+<label class="block font-medium mt-6">Topic</label>
+<select id="TopicSelect" class="w-full border rounded p-2 mb-4 select">
+    <option value="">Select a topic</option>
+</select>
+<label class="block font-medium mb-2">Images <span class="text-sm font-normal opacity-60">(optional)</span></label>
+<div class="upload-box" id="imagesBox">
+    <input id="ImagesInput" type="file" accept="image/*" multiple hidden />
+    <div class="upload-content">
+        <p class="upload-title">Click or drop images</p>
+        <p class="upload-sub">Hold Ctrl / Cmd for multiple selection</p>
+    </div>
+</div>
+<div id="imagePreview" class="image-preview"></div>
+
+<div id="create-idea-actions">
+    <button id="BackButton" class="btn btn-secondary">Back</button>
+    <button id="PostButton" class="btn btn-primary">Share your idea</button>
+</div>
+
+<dialog id="flaggedModal" class="modal">
+    <div class="modal-box">
+        <button id="closeFlaggedModal" class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+        <h3 class="font-bold text-lg flex items-center gap-2">
+            <span class="text-warning">⚠</span> Idea has been flagged
+        </h3>
+        <div class="mt-2">
+            <span id="qualityScoreBadge" class="badge badge-warning">Quality score: -</span>
+        </div>
+
+        <div class="mt-4 flex flex-col gap-2">
+            <div id="flaggedTitleAlert" class="hidden rounded-lg border border-error/30 bg-error/10 p-3">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-medium bg-error text-error-content rounded px-1.5 py-0.5">TITLE</span>
+                </div>
+                <div id="flaggedTitleReasons" class="flex flex-col gap-1 text-error"></div>
+            </div>
+            
+            <div id="flaggedBodyAlert" class="hidden rounded-lg border border-warning/30 bg-warning/10 p-3">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs font-medium bg-warning text-warning-content rounded px-1.5 py-0.5">BODY</span>
+                </div>
+                <div id="flaggedBodyReasons" class="flex flex-col gap-1 text-warning"></div>
+            </div>
+        </div>
+
+        <div class="modal-action">
+            <button id="btnSelfEdit" class="btn btn-outline">I want to fix myself</button>
+            <button id="btnAiOptimize" class="btn btn-primary">Improve for me</button>
+        </div>
+    </div>
+    <form method="dialog" class="modal-backdrop">
+        <button class="btn btn-secondary">close</button>
+    </form>
+</dialog>
+
+<!-- Modal 2: AI suggestion -->
+<dialog id="SuggestionModal" class="modal">
+    <div class="modal-box">
+        <button id="closeSuggestionModal" class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+        <h3 class="font-bold text-lg flex items-center gap-2">
+            <span class="text-warning">⚠</span> AI Suggestion
+        </h3>
+        
+        <div id="LoadingSpinner" class="flex justify-center py-6 hidden">
+            <span class="loading loading-spinner loading-md"></span>
+        </div>
+        
+        <div class="mt-4 space-y-4">
+            <div id="SuggestionTitleWrap" class="hidden">
+                <p class="font-semibold text-sm mb-1 flex items-center gap-2">
+                    <span class="badge badge-error badge-sm">Title</span> AI Proposal:
+                </p>
+                <p id="aiSuggestionTitle" class="text-sm bg-base-200 rounded-lg p-3 leading-relaxed"></p>
+            </div>
+
+            <div id="SuggestionBodyWrap" class="hidden">
+                <p class="font-semibold text-sm mb-1 flex items-center gap-2">
+                    <span class="badge badge-error badge-sm">Body</span> AI Proposal:
+                </p>
+                <p id="aiSuggestionBody" class="text-sm bg-base-200 rounded-lg p-3 leading-relaxed"></p>
+            </div>
+        </div>
+        
+        <div class="modal-action">
+            <button id="btnPostFlagged" class="btn btn-outline">Have your post checked</button>
+            <button id="btnAcceptAi" class="btn btn-primary">Accept ai proposal</button>
+        </div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button>close</button></form>
+</dialog>
+
+<!-- Modal 3: AI stuck modal-->
+<dialog id="StuckModal" class="modal">
+    <div class="modal-box">
+        <button id="closeStuckModal" class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+        <h3 class="font-bold text-lg flex items-center gap-2">
+            <span class="text-warning">⚠</span> can't generate an idea
+        </h3>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button>close</button></form>
+</dialog>
+
+<script vite-src="~/ts/Idea/Create.ts" defer></script>

@@ -1,0 +1,103 @@
+﻿@model ICollection<IP.BL.Domain.Projects.ProjectPrompt>
+@using IP.BL.Domain.Extensions
+
+@section Styles {
+    <link rel="stylesheet" vite-href="~/css/Project/Admin.css"/>
+}
+
+<div class="max-w-4xl mx-auto py-8 px-4">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-base-content">AI Prompt Settings</h1>
+            <p class="text-sm text-base-content/60 mt-1">
+                Customize how the AI writes for <strong>@ViewBag.ProjectName</strong>.
+                These settings are added on top of the global base prompts.
+            </p>
+        </div>
+        <a asp-controller="Project" asp-action="Admin"
+           asp-route-projectName="@ViewBag.ProjectName"
+           class="btn btn-ghost btn-sm">← Back to Admin</a>
+    </div>
+    
+    @if(Model.Any())
+    {
+        <div class="flex flex-col gap-4 mb-8">
+            @foreach (var prompt in Model)
+            {
+                <div class="card bg-base-200 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="badge badge-primary badge-sm">@prompt.Service</span>
+                                    <span class="badge badge-ghost badge-sm">@prompt.PromptName</span>
+                                </div>
+                                <div class="text-sm text-base-content/70 space-y-1">
+                                    @if (!string.IsNullOrWhiteSpace(prompt.Tone))
+                                    {
+                                        <div><span class="font-medium">Tone:</span> @prompt.Tone</div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(prompt.Audience))
+                                    {
+                                        <div><span class="font-medium">Audience:</span> @prompt.Audience</div>
+                                    }
+                                    @if (prompt.Preservation.HasValue)
+                                    {
+                                        <div><span class="font-medium">Preservation:</span> @prompt.Preservation.Value.GetDescription()</div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(prompt.WritingStyle))
+                                    {
+                                        <div><span class="font-medium">Writing style:</span> @prompt.WritingStyle</div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(prompt.Extra))
+                                    {
+                                        <div><span class="font-medium">Extra:</span> @prompt.Extra</div>
+                                    }
+                                </div>
+                            </div>
+                            <div class="flex gap-2 shrink-0 ml-4">
+                                <a asp-controller="Project" asp-action="PromptEdit"
+                                   asp-route-projectName="@ViewBag.ProjectName"
+                                   asp-route-service="@prompt.Service"
+                                   asp-route-promptName="@prompt.PromptName"
+                                   class="btn btn-sm btn-outline">Edit</a>
+                                <form asp-controller="Project" asp-action="PromptDelete"
+                                      asp-route-projectName="@ViewBag.ProjectName"
+                                      asp-route-id="@prompt.Id" method="post">
+                                    <button type="submit" class="btn btn-sm btn-outline btn-error"
+                                            onclick="return confirm('Remove this prompt Extension?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert mb-6">
+            <span class="text-base-content/70">No prompt extensions added yet. AI will use global config</span>
+        </div>
+    }
+    
+    <div class="card bg-base-100 border border-base-300">
+        <div class="card-body">
+            <h2 class="card-title text-lg">Add Prompt extension</h2>
+            <p class="text-sm text-base-content/70 mb-4">
+                Choose which AI behavior to customize for this project.
+            </p>
+            <div class="flex gap-3 flex-wrap">
+                <a asp-controller="Project" asp-action="PromptEdit"
+                   asp-route-projectName="@ViewBag.ProjectName"
+                   asp-route-service="ai-suggest"
+                   asp-route-promptName="system"
+                   class="btn btn-primary btn-sm">Add new prompt extension</a>
+            </div>
+        </div>
+    </div> 
+</div>
+
+    

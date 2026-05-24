@@ -1,0 +1,31 @@
+# IDEs
+.idea/
+.vscode/
+
+# MacOS
+.DS_Store/
+
+bin/
+obj/
+
+BL/bin/
+BL/obj/
+DAL/bin/
+DAL/obj/
+Domain/bin/
+Domain/obj/
+UI-MVC/bin/
+UI-MVC/obj/
+node_modules/
+
+# keys
+.keys/
+.keys
+
+# Ignore SQLite database files
+UI-MVC/*.db
+UI-MVC/*.db-shm
+UI-MVC/*.db-wal
+*.db
+*.db-shm
+*.db-wal

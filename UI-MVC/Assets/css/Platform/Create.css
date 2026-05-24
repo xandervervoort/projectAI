@@ -1,0 +1,59 @@
+.platform-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+
+.platform-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 2rem;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+
+.platform-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+
+.platform-card input {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.5rem;
+    font: inherit;
+    border: 2px solid currentColor;
+    opacity: 0.6;
+}
+
+.platform-card input:focus {
+    outline: none;
+    opacity: 1;
+}
+
+.platform-card button {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font: inherit;
+}
+
+
+.platform-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.platform-actions {
+    margin-top: 1rem;
+}

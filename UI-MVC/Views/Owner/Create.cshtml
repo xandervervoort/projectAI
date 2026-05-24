@@ -1,0 +1,48 @@
+@section Styles
+{
+    <link rel="stylesheet" vite-href="~/css/Owner/Create.css"/>
+}
+
+<div class="auth-page">
+    <div class="auth-card card">
+
+        <h2 class="auth-title">New owner</h2>
+
+        <div class="auth-form">
+
+            <div class="field">
+                <label>Name Company</label>
+                <input id="CompanyNameInput" class="input input-bordered border-2 w-full" />
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input id="CompanyEmailInput" class="input input-bordered border-2 w-full" />
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input id="CompanyPasswordInput" type="password" class="input input-bordered border-2 w-full" />
+            </div>
+
+            <div class="field">
+                <label>Confirm Password</label>
+                <input id="ConfirmPasswordInput" type="password" class="input input-bordered border-2 w-full" />
+            </div>
+
+            <div class="field">
+                <label>Platform naam</label>
+                <input id="PlatformInput" class="input input-bordered border-2 w-full" />
+            </div>
+
+        </div>
+
+        <div class="auth-actions">
+            <button id="BackButton" class="btn btn-secondary">Back</button>
+            <button id="PostButton" class="btn btn-primary">Create owner</button>
+        </div>
+
+    </div>
+</div>
+
+<script vite-src="~/ts/Owner/Create.ts" defer></script>

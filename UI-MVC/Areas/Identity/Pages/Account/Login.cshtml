@@ -1,0 +1,111 @@
+﻿@page
+@model IP.UI.MVC.Areas.Identity.Pages.Account.LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" vite-href="css/Areas/Login.css"/>
+}
+
+
+<div class="login-page">
+    <div class="login-card">
+        
+        <h1 class="login-title">@ViewData["Title"]</h1>
+        <div class="login-grid">
+            
+            @*-- local login --*@
+            <div class="card bg-base-200 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title">Sign in with your account.</h2>
+                    <div class="divider"></div>
+                    
+                    <form id="account" method="post">
+                        
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="validation-sumary" role="alert">
+                                <div asp-validation-summary="ModelOnly"></div>
+                            </div>
+                        }
+                        
+                        <div class="field">
+                            <label asp-for="Input.Email" class="field-label">Email</label>
+                            <input asp-for="Input.Email" class="field-input" autocomplete="username" aria-required="true" placeholder="name@example.com"/>
+                            <span asp-validation-for="Input.Email" class="field-error"></span>
+                        </div>
+                        
+                        <div class="field">
+                            <label asp-for="Input.Password" class="field-label">Password</label>
+                            <input asp-for="Input.Password" class="field-input" autocomplete="current-password" aria-required="true" placeholder="password"/>
+                            <span asp-validation-for="Input.Password" class="field-error"></span>
+                        </div>
+                        
+                        <div class="field remember-me">
+                            <label  class="remember-me-label">
+                                <input class="remember-me-checkbox" asp-for="Input.RememberMe"/>
+                                <span>@Html.DisplayNameFor(m => m.Input.RememberMe)</span>
+                            </label>
+                        </div>
+                        
+                        <button id="login-submit" type="submit" class="btn btn-primary w-full">Log in</button>
+                        
+                        <div class="auth-links">
+                            <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a>
+                            <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">Resend email confirmation</a>
+                        </div>
+                        
+                    </form>
+                </div>
+            </div>
+            
+            @*-- External login --*@
+            <div class="card bg-base-200 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title">Use another service</h2>
+                    <div class="divider"></div>
+                    
+                    @{
+                        if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                        {
+                            <div class="alert alert-soft">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                     class="external-empty-icon">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span>
+                                    No external authentication services are configured.
+                                    <a href="https://go.microsoft.com/fwlink/?LinkID=532715"
+                                       class="link link-primary" target="_blank" rel="noopener">
+                                        Learn hwo to set them up.
+                                    </a>
+                                </span>
+                            </div>
+                        }
+                        else
+                        {
+                            <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                                <div class="external-providers">
+                                    <p>
+                                        @foreach (var provider in Model.ExternalLogins!)
+                                        {
+                                            <button type="submit" class="external-provider-btn" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                                        }
+                                    </p>
+                                </div>
+                            </form>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,222 @@
+﻿@reference "../../main.css";
+@plugin "daisyui";
+
+.survey-question {
+    @apply bg-base-200 border border-base-300 rounded-xl shadow
+    transition-all duration-300;
+
+    padding: clamp(1rem, 3vw, 1.5rem);
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.survey-question.locked {
+    @apply opacity-40 pointer-events-none;
+}
+
+.survey-question label {
+    @apply block text-sm font-medium text-base-content;
+
+    margin-bottom: 0.5rem;
+}
+
+.survey-question input[type="text"] {
+    @apply w-full rounded-lg
+    bg-base-100 text-base-content
+    border border-base-300
+    outline-none
+    focus:border-primary
+    focus:ring-2 focus:ring-primary/30;
+
+    padding: clamp(0.75rem, 2vw, 1rem);
+}
+
+.survey-option {
+    @apply flex items-center
+    rounded-lg border border-base-300
+    bg-base-100 text-base-content
+    cursor-pointer relative
+    transition-all duration-200
+    hover:bg-base-200
+    hover:border-primary;
+
+    gap: clamp(0.5rem, 2vw, 0.75rem);
+    padding: clamp(0.75rem, 2vw, 1rem);
+}
+
+.survey-option label {
+    @apply mb-0 self-center leading-none
+    cursor-pointer font-medium text-base-content
+    after:absolute after:inset-0 after:rounded-lg;
+
+    word-break: break-word;
+}
+
+.survey-option input[type="radio"] {
+    @apply radio radio-primary relative z-10;
+}
+
+.survey-question:has(.survey-option input[type="radio"]) > .survey-option {
+    @apply inline-flex;
+
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.survey-option.slider-wrapper {
+    @apply flex flex-col;
+
+    gap: 0.75rem;
+}
+
+.survey-option.slider-wrapper .value-label {
+    @apply text-center text-sm font-medium;
+}
+
+.survey-option.slider-wrapper .slider-labels {
+    @apply flex justify-between w-full text-sm font-medium;
+
+    padding-inline: 0.25rem;
+}
+
+.survey-option.slider-wrapper .range {
+    @apply w-full;
+}
+
+.input {
+    @apply w-full rounded-lg
+    bg-base-100 text-base-content
+    border border-base-300
+    outline-none transition-all duration-200
+    placeholder:text-base-content/50
+    focus:border-primary
+    focus:ring-2 focus:ring-primary/30
+    hover:border-primary;
+
+    padding: clamp(0.75rem, 2vw, 1rem);
+}
+
+.answer-carousel {
+    @apply flex items-center justify-between
+    bg-base-100 border border-base-300 rounded-xl;
+
+    gap: clamp(0.5rem, 2vw, 1rem);
+    padding: clamp(0.75rem, 2vw, 1rem);
+    margin-top: 1rem;
+}
+
+.answer-carousel p {
+    @apply flex-1 text-center font-medium text-base-content;
+
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.answer-carousel button {
+    @apply btn btn-sm btn-outline btn-primary;
+}
+
+#Welcome {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: bold;
+    text-align: center;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.input-error {
+    border-color: red !important;
+    animation: shake 0.3s;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    opacity: 0.4;
+    animation: typingBounce 1.2s infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+    0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    40% {
+        transform: translateY(-6px);
+        opacity: 1;
+    }
+}
+
+.question-image-gallery--scroll,
+.question-image-gallery--chat {
+    @apply flex flex-wrap mt-2 mb-3;
+
+    gap: clamp(0.4rem, 1.5vw, 0.75rem);
+}
+
+.question-image-gallery--scroll {
+    @apply justify-center w-full;
+}
+
+.question-image {
+    @apply rounded-lg border border-base-300 object-cover;
+
+    width: clamp(90px, 28vw, 200px);
+    aspect-ratio: 1 / 1;
+
+    flex-shrink: 0;
+}
+
+/* MOBILE OPTIMIZATIONS */
+
+@media (max-width: 640px) {
+
+    .survey-question {
+        border-radius: 1rem;
+    }
+
+    .survey-option {
+        align-items: flex-start;
+    }
+
+    .answer-carousel {
+        flex-direction: column;
+    }
+
+    .question-image {
+        width: clamp(85px, 30vw, 130px);
+    }
+}
+
+/* TABLET */
+
+@media (min-width: 641px) and (max-width: 1024px) {
+
+    .question-image {
+        width: clamp(120px, 24vw, 170px);
+    }
+}
+
+/* LARGE DESKTOP */
+
+@media (min-width: 1400px) {
+
+    .question-image {
+        width: 220px;
+    }
+}

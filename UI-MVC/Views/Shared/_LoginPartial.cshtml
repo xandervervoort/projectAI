@@ -1,0 +1,35 @@
+@using IP.BL.Domain.Tenant
+@using Microsoft.AspNetCore.Identity
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="flex items-center gap-1">
+@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    <li>
+        <a id="manage"
+           
+           asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
+            Hello @UserManager.GetUserName(User)!
+        </a>
+    </li>
+    <li>
+        <form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout"
+              asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button id="logout" type="submit"
+                    >
+                Logout
+            </button>
+        </form>
+    </li>
+}
+else
+{
+   
+    <li>
+        <a class="block px-3 py-2 text-sm text-gray-700 hover:text-blue-600 rounded hover:bg-gray-100 transition"
+           id="login" asp-area="Identity" asp-page="/Account/Login">Login</a>
+    </li>
+}
+</ul>

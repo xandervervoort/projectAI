@@ -1,0 +1,70 @@
+@section Styles
+{
+    <link rel="stylesheet" vite-href="~/css/Survey/Index.css"/>
+}
+<div class="survey-question"> 
+    <div class="survey-option flex items-center gap-2">
+        <input type="radio" name="survey-vorm" value="scroll" id="survey-scroll">
+        <label for="survey-scroll">Scroll</label>
+    </div>
+
+    <div class="survey-option flex items-center gap-2">
+        <input type="radio" name="survey-vorm" value="chat" id="survey-chat">
+        <label for="survey-chat">Chat</label>
+    </div>
+</div>
+
+<div class="survey-question">
+    <div class="survey-option flex items-center gap-2">
+        <input type="checkbox" id="survey-opt-in" name="survey-opt">
+        <label for="survey-opt-in">Use Opt In?</label>
+    </div>
+</div>
+
+<div id="add-questions" class="text-center">
+    <button type="button" id="add-btn" class="btn-primary btn">Add Question</button>
+</div>
+
+<dialog id="popUp" class="modal">
+    <div class="modal-box">
+        <button id="closePopUp" class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+        <h3 class="font-bold text-lg flex items-center gap-2">
+            Make a choice between
+        </h3>
+        
+        <div class="survey-question"> 
+            <div class="survey-option flex items-center gap-2">
+                <input type="radio" name="question-from" value="SingleChoice" id="Single" class="options">
+                <label for="Single">Single Choice</label>
+            </div>
+
+            <div class="survey-option flex items-center gap-2">
+                <input type="radio" name="question-from" value="MultipleChoice" id="Multiple"  class="options">
+                <label for="Multiple">Multiple Choice</label>
+            </div>
+            
+            <div class="survey-option flex items-center gap-2">
+                <input type="radio" name="question-from" value="Range" id="Scale"  class="options">
+                <label for="Scale">Scale</label>
+            </div>
+            
+            <div class="survey-option flex items-center gap-2">
+                <input type="radio" name="question-from" value="Open" id="Open"  class="options">
+                <label for="Open">Open</label>
+            </div>
+        </div>
+        
+        <div class="modal-action">
+            <button id="accept-choice" class="btn btn-primary" disabled>Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<div id="create-idea-actions">
+    <button id="BackButton" class="btn btn-secondary">Back</button>
+    <button id="PutSurvey" class="btn btn-primary">Edit Survey</button>
+    <button id="ResetBtn" class="btn btn-error">Reset Survey</button>
+</div>
+
+
+<script vite-src="~/ts/Survey/Edit.ts" type="module" defer></script>

@@ -1,0 +1,74 @@
+﻿@reference "../../main.css";
+
+#create-idea-title {
+    @apply text-2xl font-bold mb-6;
+}
+
+#create-idea-form {
+    @apply grid grid-cols-3 gap-6 mb-6 w-full;
+}
+
+.form-field {
+    @apply col-span-1 bg-base-200 border border-base-300 rounded-xl p-4 flex flex-col gap-2;
+}
+
+.form-field--wide {
+    @apply col-span-2;
+}
+
+.form-field label {
+    @apply text-sm font-semibold text-base-content;
+}
+
+.form-field input[type="text"] {
+    @apply input w-full;
+}
+
+.form-field textarea {
+    @apply textarea w-full h-28;
+}
+
+.form-hint {
+    @apply text-xs text-base-content/60;
+}
+
+#create-idea-actions {
+    @apply flex gap-4 mt-4;
+}
+
+.upload-box {
+    @apply border rounded-lg p-4 cursor-pointer transition;
+}
+
+.upload-box:hover {
+    border-color: var(--color-primary);
+}
+
+.upload-content {
+    @apply text-center;
+}
+
+.upload-title {
+    @apply font-medium;
+}
+
+.upload-sub {
+    @apply text-sm;
+    opacity: 0.6;
+}
+
+.image-preview {
+    @apply grid grid-cols-3 gap-3 mt-3;
+}
+
+.image-preview img {
+    @apply w-full h-24 object-cover rounded-lg border;
+}
+
+.upload-box.dragging {
+    opacity: 0.8;
+}
+
+.form-hint {
+    @apply text-xs text-base-content/60 mb-6;
+}

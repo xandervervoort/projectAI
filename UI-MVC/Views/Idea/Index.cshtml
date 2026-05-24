@@ -1,0 +1,56 @@
+@section Styles
+{
+    <link rel="stylesheet" vite-href="~/css/Idea/Index.css"/>
+}
+
+@*checken of survey wel echt ingevuld is*@
+@{
+    var surveyCompleted = Context.Request.Cookies["survey_completed"] == "true";
+    var isJongere = ViewData[Constans.JongereViewbag] as bool? ?? true; 
+}
+
+@if (isJongere && !surveyCompleted)
+{
+    <script>
+        alert("Je moet eerst de survey invullen!");
+        window.location.replace('/Project/@ViewBag.Project');
+    </script>
+}
+
+<div id="ideaIndex">
+
+    <h1>Welcome To Ideas</h1>
+    <p>Here you will find all the ideas that are given for this project.</p>
+
+    <div id="ideaPage"
+         data-company="@ViewBag.Company"
+         data-project="@ViewBag.Project">
+    </div>
+
+    <h2>Ideas</h2>
+
+    <div id="ideaControls">
+        <select id="IdeaTopicDropdown" class="select bg-base-100 text-base-content
+    rounded-lg shadow-sm focus:border-primary focus:outline-none" ></select>
+        
+        <div id="sortToggle" class="join" role="group" aria-label="Sort order">
+            <button type="button" class="btn btn-sm join-item sort-btn active" data-sort="random">
+                🔀 Random
+            </button>
+            <button type="button" class="btn btn-sm join-item sort-btn" data-sort="similar">
+                🔗 Similar
+            </button>
+            <button type="button" class="btn btn-sm join-item sort-btn" data-sort="controversial">
+                ⚡ Controversial
+            </button>
+        </div>
+        
+        <button type="button" id="NewIdeaButton" class="btn btn-primary">+ new idea</button>
+        <button type="button" id="MyIdeaButton" class="btn btn-secondary">My ideas</button>
+    </div>
+
+    <div id="ideaCardContainer"></div>
+
+</div>
+
+<script vite-src="~/ts/Idea/Index.ts" defer></script>

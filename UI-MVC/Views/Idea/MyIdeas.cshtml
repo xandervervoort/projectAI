@@ -1,0 +1,21 @@
+@section Styles
+{
+    <link rel="stylesheet" vite-href="~/css/Idea/Index.css"/>
+}
+
+<span id="hiddenSpan" data-project="@ViewBag.Project" hidden></span>
+
+<div id="ideaIndex">
+
+    <h1>My own Ideas</h1>
+    <p>Here you'll find all the ideas you submitted for this project.</p>
+
+    <div id="ideaControls">
+        <button type="button" id="BackButton" class="btn btn-outline">← All ideas</button>
+    </div>
+
+    <div id="myIdeaCardContainer"></div>
+
+</div>
+
+<script vite-src="~/ts/Idea/MyIdeas.ts" defer></script>

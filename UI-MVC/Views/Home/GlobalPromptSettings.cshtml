@@ -1,0 +1,89 @@
+﻿@model IEnumerable<(string Service, string PromptName, string Content)>
+
+@section Styles {
+    <link rel="stylesheet" vite-href="~/css/Home/Index.css"/>
+}
+
+<div class="max-w-4xl mx-auto py-8 px-4">
+    <div class="mb-6 flex items-start justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-base-content">Global Prompt Settings</h1>
+            <p class="text-sm text-base-content/60 mt-1">
+                These are the base prompts loaded from the repository. They apply to all projects and all tenants.
+                To change them, edit the <code>.md</code> files in <code>Prompts/global/</code> and redeploy.
+            </p>
+        </div>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-ghost btn-sm">← Back</a>
+    </div>
+    
+    <div class="alert alert-warning mb-6 text-sm flex items-start gap-3 leading-snug">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M12 3a9 9 0 100 18A9 9 0 0012 3z"/>
+        </svg>
+        <span>
+            Only <strong>platform admins</strong> can see these prompts. Per-project overrides 
+            (tone, audience, etc.) are layered on top of these.
+        </span>
+    </div>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success mb-6 text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>@TempData["SuccessMessage"]</span>
+        </div>
+    }
+    
+    <div class="flex-col flex gap-6">
+        @foreach (var (service, promptName, content) in Model)
+        {
+            <div class="card bg-base-100 border border-base-300 shadow-sm">
+                <div class="card-body">
+                    <div class="flex items-center gap-2 mb-3 flex-wrap">
+                        <span class="badge badge-primary">@service</span>
+                        <span class="badge badge-ghost">@promptName</span>
+                        <span class="text-xs text-base-content/40 ml-auto">
+                            @($"Prompts/global/{service}/{promptName}.md")
+                        </span>
+                    </div>
+
+                    <form asp-controller="Home" asp-action="GlobalPromptSettings" method="post">
+                        <input type="hidden" name="service" value="@service"/>
+                        <input type="hidden" name="promptName" value="@promptName"/>
+
+                        <div class="form-control mb-4">
+                            <textarea
+                                name="content"
+                                rows="10"
+                                class="textarea textarea-bordered w-full font-mono text-sm leading-relaxed bg-base-200 focus:bg-base-100 transition-colors"
+                                placeholder="Enter prompt content here...">@content</textarea>
+                            <div class="label">
+                                <span class="label-text-alt text-base-content/40">Markdown supported. This is the raw system prompt send to the AI</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" class="btn btn-primary btn-sm self-end">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Save @service / @promptName
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+    
+    <div class="mt-8 p-4 rounded-xl bg-base-200 border border-base-300 text-sm text-base-content/60">
+        <p class="font-medium text-base-content/80 mb-1">How prompts stack</p>
+        <ol class="list-decimal list-inside space-y-1">
+            <li>Global base prompt (this page) — applies to every project and tenant</li>
+            <li>Project prompt extension — per-project tone, audience, preservation, etc.</li>
+            <li>Runtime context — idea content, session data, injected at call time</li>
+        </ol>
+    </div>
+</div>

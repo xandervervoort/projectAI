@@ -1,0 +1,87 @@
+@section Styles
+{
+    <link rel="stylesheet" vite-href="~/css/Platform/Index.css"/>
+}
+
+<div class="border-b border-base-300 bg-base-200/50 -mx-4 px-4 mb-6">
+    <div class="max-w-7xl mx-auto flex items-center gap-2 h-12">
+        <a asp-controller="Platform" asp-action="MarkedIdeas" id="MarkedIdeasButton" class="btn btn-sm btn-ghost gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            Marked ideas
+        </a>
+        <div class="ml-auto">
+            <button type="button" id="NewProjectButton" class="btn btn-sm btn-ghost gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                New Project
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="PlatformPage"
+     data-company="@ViewBag.Company"> 
+</div>
+
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3  mb-6">
+    <div class="bg-base-200 rounded-xl px-4 py-3 flex flex-col gap-0.5">
+        <span class="text-xs font-medium text-base-content/50 uppercase tracking-wide">Total</span>
+        <span id="TotalProjectCount" class="text-2xl font-bold text-base-content">-</span>
+        <span class="text-xs text-base-content/40">projects</span>
+    </div>
+    <div class="bg-success/10 border border-success/20 rounded-xl px-4 py-3 flex flex-col gap-0.5">
+        <span class="text-xs font-medium text-success/70 uppercase tracking-wide">Active</span>
+        <span id="ActiveProjectCount" class="text-2xl font-bold text-success">-</span>
+        <span class="text-xs text-success/50">projects</span>
+    </div>
+    <div class="bg-warning/10 border border-warning/20 rounded-xl px-4 py-3 flex flex-col gap-0.5">
+        <span class="text-xs font-medium text-warning/70 uppercase tracking-wide">Draft</span>
+        <span id="DraftProjectCount" class="text-2xl font-bold text-warning">-</span>
+        <span class="text-xs text-warning/50">projects</span>
+    </div>
+    <div class="bg-base-200 rounded-xl px-4 py-3 flex flex-col gap-0.5">
+        <span class="text-xs font-medium text-base-content/50 uppercase tracking-wide">Archived</span>
+        <span id="ArchivedProjectCount" class="text-2xl font-bold text-base-content/60">-</span>
+        <span class="text-xs text-base-content/30">projects</span>
+    </div>
+</div>
+
+<div class="flex gap-1 mb-5 bg-base-200 rounded-xl p-1 w-fit" id="Filter" role="tablist">
+    <a role="tab" class="tab active rounded-lg px-4 py-1.5 text-sm font-medium cursor-pointer transition-all
+                         data-active:bg-base-100 data-active:shadow-sm data-active:text-base-content   
+                         hover:bg-base-100/60"
+       data-filter="all">All</a>
+    <a role="tab" class="tab rounded-lg px-4 py-1.5 text-sm font-medium cursor-pointer transition-all
+                         hover:bg-base-100/60 text-base-content/60 hover:text-base-content"
+       data-filter="active">Active</a>
+    <a role="tab" class="tab rounded-lg px-4 py-1.5 text-sm font-medium cursor-pointer transition-all
+                         hover:bg-base-100/60 text-base-content/60 hover:text-base-content"
+       data-filter="draft">Draft</a>
+    <a role="tab" class="tab rounded-lg px-4 py-1.5 text-sm font-medium cursor-pointer transition-all
+                         hover:bg-base-100/60 text-base-content/60 hover:text-base-content"
+       data-filter="archived">Archived</a>
+</div>
+
+<div id="ProjectFill" class="mt-2"></div>
+
+<dialog id="popUp" class="modal">
+    <div class="modal-box">
+        <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 close">✕</button>
+        <h3 class="font-bold text-lg flex items-center gap-2">
+            Not allowed
+        </h3>
+        
+        <div>
+            <p id="allowed">Sorry this action is not allowed</p>
+        </div>
+        
+        <div class="modal-action">
+            <button class="btn btn-primary close">Close</button>
+        </div>
+    </div>
+</dialog>
+
+<script vite-src="~/ts/Platform/Index.ts" defer></script>

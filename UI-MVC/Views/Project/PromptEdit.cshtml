@@ -1,0 +1,103 @@
+﻿@model IP.BL.Domain.Projects.ProjectPrompt
+@using IP.BL.Domain.Projects
+@using IP.BL.Domain.Extensions
+
+@section Styles {
+    <link rel="stylesheet" vite-href="~/css/Project/Admin.css"/>
+}
+
+<div class="max-w-2xl mx-auto py-8 px-4">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-base-content">Edit Prompt Settings</h1>
+            <div class="flex items-center gap-2 mt-1">
+                <span class="badge badge-primary badge-sm">@Model.Service</span>
+                <span class="badge badge-ghost badge-sm">@Model.PromptName</span>
+            </div>
+        </div>
+        <a asp-controller="Project" asp-action="PromptSettings"
+           asp-route-projectName="@ViewBag.ProjectName"
+           class="btn btn-ghost btn-sm">← Back</a>
+    </div>
+    
+    <div class="alert alert-info mb-6 text-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>
+        These settings are added on top of the global base prompt.
+        Leave any field empty to use the global default for that aspect.
+        </span>
+    </div>
+
+    <form asp-controller="Project" asp-action="PromptEdit"
+          asp-route-projectName="@ViewBag.ProjectName"
+          asp-route-service="@Model.Service"
+          asp-route-promptName="@Model.PromptName"
+          method="post"
+          class="flex flex-col gap-5">
+          
+        <div class="form-control">
+            <label class="label" for="tone">
+                <span class="label-text font-medium">Tone</span>
+                <span class="label-text-alt text-base-content/50">e.g. casual, formal, energetic, empathetic</span>
+            </label>
+            <input id="tone" name="tone" type="text" value="@Model.Tone" 
+                   placeholder="Leave empty for default"
+                   class="input input-bordered w-full"/>
+        </div>
+        
+        <div class="form-control">
+            <label class="label" for="audience">
+                <span class="label-text font-medium">Target audience</span>
+                <span class="label-text-alt text-base-content/50">e.g. youth aged 14 - 18 in Ghent</span>
+            </label>
+            <input id="audience" name="audience" type="text" value="@Model.Audience" 
+                   placeholder="Leave empty for default"
+                   class="input input-bordered w-full"/>
+        </div>
+        
+        <div class="form-control">
+            <label class="label" for="preservation">
+                <span class="label-text font-medium">Idea Preservation</span>
+                <span class="label-text-alt text-base-content/50">How closely should the AI follow the author's original idea?</span>
+            </label>
+            <select id="preservation" name="preservation" class="select select-bordered w-full">
+                <option value="">-Use global default-</option>
+                @foreach(var option in Enum.GetValues<PreservationLevel>())
+                {
+                    <option value="@option" selected="@(Model.Preservation == option ? "selected" : null)">
+                        @option - @option.GetDescription()
+                    </option>
+                }
+            </select>
+        </div>
+        
+        <div class="form-control">
+            <label class="label" for="writingStyle">
+                <span class="label-text font-medium">Writing style</span>
+                <span class="label-text-alt text-base-content/50">e.g. short and puchy, elaborate, use simple language</span>
+            </label>
+            <input id="writingStyle" name="writingStyle" type="text" value="@Model.WritingStyle" 
+                   placeholder="Leave empty for default"
+                   class="input input-bordered w-full"/>
+        </div>
+        
+        <div class="form-control">
+            <label class="label" for="extra">
+                <span class="label-text font-medium">Extra Instructions</span>
+                <span class="label-text-alt text-base-content/50">Anything you want the AI to keep in mind</span>
+            </label>
+            <textarea id="extra" name="extra" rows="4" 
+                      placeholder="Leave empty for default"
+                      class="text-area text-area-bordered w-full">@Model.Extra</textarea>
+        </div>
+        
+        <div class="flex gap-3 justify-end mt-2">
+            <a asp-controller="Project" asp-action="PromptSettings"
+               asp-route-projectName="@ViewBag.ProjectName"
+               class="btn btn-ghost">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</div>
